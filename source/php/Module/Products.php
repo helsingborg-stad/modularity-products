@@ -30,9 +30,10 @@ class Products extends \Modularity\Module
 
         //Append field config
         $data = array_merge($data, (array) \Modularity\Helper\FormatObject::camelCase(
-            get_fields($this->ID),
+            $this->getFields(),
         ));
 
+        $data['products'] = is_array($data['products'] ?? null) ? $data['products'] : [];
         foreach ($data['products'] as &$product) {
             if (!empty($product['bulletPoints'])) {
                 foreach ($product['bulletPoints'] as &$bulletPoint) {

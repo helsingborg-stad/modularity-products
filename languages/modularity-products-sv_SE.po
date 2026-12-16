@@ -197,3 +197,6 @@ msgstr "person"
 
 #~ msgid "href"
 #~ msgstr "href"
+
+msgid "Add a product to display this module."
+msgstr "Lägg till en produkt för att visa modulen."

@@ -1,3 +1,17 @@
+@if (empty($products))
+    @if (current_user_can('edit_modules'))
+        @notice([
+            'type' => 'info',
+            'message' => [
+                'title' => __('Products', 'modularity-products'),
+                'text' => __('Add a product to display this module.', 'modularity-products'),
+            ],
+            'icon' => ['name' => 'info'],
+        ])
+        @endnotice
+    @endif
+    @php return; @endphp
+@endif
 @if (!$hideTitle && !empty($postTitle))
     @typography([
         'element' => 'h2',
