@@ -57,6 +57,14 @@ class Products extends \Modularity\Module
             }
         }
 
+        $data['lang'] = (object) [
+            'configurationTitle' => $this->nameSingular,
+            'configurationMessage' => __('Add a product to display this module.', 'modularity-products'),
+        ];
+        $data['hasContent'] = !empty($data['products']);
+
+        $data['columnWidth'] = $data['hasContent'] ? 12 / count($data['products']) : 0;
+
         return $data;
     }
 
