@@ -30,9 +30,10 @@ class Products extends \Modularity\Module
 
         //Append field config
         $data = array_merge($data, (array) \Modularity\Helper\FormatObject::camelCase(
-            get_fields($this->ID),
+            $this->getFields(),
         ));
 
+        $data['products'] = is_array($data['products'] ?? null) ? $data['products'] : [];
         foreach ($data['products'] as &$product) {
             if (!empty($product['bulletPoints'])) {
                 foreach ($product['bulletPoints'] as &$bulletPoint) {
@@ -55,6 +56,14 @@ class Products extends \Modularity\Module
                 $product['image']['url'] = wp_get_attachment_image_url($product['image']['id'], [128, 128]);
             }
         }
+
+        $data['lang'] = (object) [
+            'configurationTitle' => $this->nameSingular,
+            'configurationMessage' => __('Add a product to display this module.', 'modularity-products'),
+        ];
+        $data['hasContent'] = !empty($data['products']);
+
+        $data['columnWidth'] = $data['hasContent'] ? 12 / count($data['products']) : 0;
 
         return $data;
     }
